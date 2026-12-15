@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-0110
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco0110commissionedofficeradmin.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-0110")
+  (:iri-base "https://itonami.cloud/ns/isco-0110-commissioned-officer-admin#")
+
+  (class :isco-0110-commissioned-officer-admin/TrainingSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-0110-commissioned-officer-admin/DomainGovernedArtifact])
+    (:primary-key :isco-0110-commissioned-officer-admin/scheduleId)
+    (:required [:isco-0110-commissioned-officer-admin/scheduleId :isco-0110-commissioned-officer-admin/courseName :isco-0110-commissioned-officer-admin/scheduledDate :isco-0110-commissioned-officer-admin/durationMinutes :isco-0110-commissioned-officer-admin/enrollmentStatus :isco-0110-commissioned-officer-admin/isMandatory])
+    (:invariant "All administrative actions must pass through the governor gate before execution; no action may bypass governor policy enforcement.")
+    (:meaning "governor"))
+
+  (class :isco-0110-commissioned-officer-admin/ReadinessReport
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-0110-commissioned-officer-admin/DomainGovernedArtifact])
+    (:primary-key :isco-0110-commissioned-officer-admin/reportId)
+    (:required [:isco-0110-commissioned-officer-admin/reportId :isco-0110-commissioned-officer-admin/reportDate :isco-0110-commissioned-officer-admin/personnelAvailable :isco-0110-commissioned-officer-admin/equipmentOperational :isco-0110-commissioned-officer-admin/overallReadinessScore :isco-0110-commissioned-officer-admin/isSubmitted :isco-0110-commissioned-officer-admin/scheduleId])
+    (:invariant "The actor robot may only perform administrative and logistical operations; it must never issue command-authority directives or tactical deci")
+    (:meaning "actor"))
+
+  (class :isco-0110-commissioned-officer-admin/CorrespondenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-0110-commissioned-officer-admin/DomainGovernedArtifact])
+    (:primary-key :isco-0110-commissioned-officer-admin/correspondenceId)
+    (:required [:isco-0110-commissioned-officer-admin/correspondenceId :isco-0110-commissioned-officer-admin/subjectLine :isco-0110-commissioned-officer-admin/createdDate :isco-0110-commissioned-officer-admin/filingStatus :isco-0110-commissioned-officer-admin/priorityLevel :isco-0110-commissioned-officer-admin/isUrgent :isco-0110-commissioned-officer-admin/reportId])
+    (:invariant "Every state transition on any objectType must produce exactly one audit ledger entry; entries are append-only and tamper-evident.")
+    (:meaning "ledger"))
+
+  (class :isco-0110-commissioned-officer-admin/LeaveRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-0110-commissioned-officer-admin/DomainGovernedArtifact])
+    (:primary-key :isco-0110-commissioned-officer-admin/requestId)
+    (:required [:isco-0110-commissioned-officer-admin/requestId :isco-0110-commissioned-officer-admin/requestType :isco-0110-commissioned-officer-admin/startDate :isco-0110-commissioned-officer-admin/endDate :isco-0110-commissioned-officer-admin/approvalStatus :isco-0110-commissioned-officer-admin/daysRequested :isco-0110-commissioned-officer-admin/correspondenceId])
+    (:invariant "The overallReadinessScore must be computed deterministically from personnelAvailable and equipmentOperational counts using the physics.edn s")
+    (:meaning "physics-solver"))
+
+  (class :isco-0110-commissioned-officer-admin/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-0110-commissioned-officer-admin/DomainGovernedArtifact])
+    (:primary-key :isco-0110-commissioned-officer-admin/policyId)
+    (:required [:isco-0110-commissioned-officer-admin/policyId :isco-0110-commissioned-officer-admin/policyName :isco-0110-commissioned-officer-admin/constraintExpression :isco-0110-commissioned-officer-admin/isActive :isco-0110-commissioned-officer-admin/lastModified :isco-0110-commissioned-officer-admin/enforcementLevel])
+    (:invariant "Correspondence must transition through draft → sent → acknowledged → archived in strict order; no backward transitions are permitted.")
+    (:meaning "workflow"))
+
+  (class :isco-0110-commissioned-officer-admin/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:isco-0110-commissioned-officer-admin/DomainGovernedArtifact])
+    (:primary-key :isco-0110-commissioned-officer-admin/ledgerEntryId)
+    (:required [:isco-0110-commissioned-officer-admin/ledgerEntryId :isco-0110-commissioned-officer-admin/actionTimestamp :isco-0110-commissioned-officer-admin/actorIdentity :isco-0110-commissioned-officer-admin/actionType :isco-0110-commissioned-officer-admin/governorDecision :isco-0110-commissioned-officer-admin/isTamperEvident :isco-0110-commissioned-officer-admin/policyId :isco-0110-commissioned-officer-admin/requestId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit record capturing every governed action for transparency and accountability."))
+
+  (relation :isco-0110-commissioned-officer-admin/scheduleBelongsToReport
+    (:from :isco-0110-commissioned-officer-admin/TrainingSchedule)
+    (:to :isco-0110-commissioned-officer-admin/ReadinessReport)
+    (:foreign-key :isco-0110-commissioned-officer-admin/scheduleId))
+
+  (relation :isco-0110-commissioned-officer-admin/correspondenceFiledUnderRequest
+    (:from :isco-0110-commissioned-officer-admin/CorrespondenceRecord)
+    (:to :isco-0110-commissioned-officer-admin/LeaveRequest)
+    (:foreign-key :isco-0110-commissioned-officer-admin/correspondenceId))
+
+  (relation :isco-0110-commissioned-officer-admin/policyGovernsAction
+    (:from :isco-0110-commissioned-officer-admin/GovernorPolicy)
+    (:to :isco-0110-commissioned-officer-admin/AuditLedgerEntry)
+    (:foreign-key :isco-0110-commissioned-officer-admin/policyId))
+
+  (relation :isco-0110-commissioned-officer-admin/reportInformsCorrespondence
+    (:from :isco-0110-commissioned-officer-admin/ReadinessReport)
+    (:to :isco-0110-commissioned-officer-admin/CorrespondenceRecord)
+    (:foreign-key :isco-0110-commissioned-officer-admin/reportId))
+
+  (relation :isco-0110-commissioned-officer-admin/requestTriggersAudit
+    (:from :isco-0110-commissioned-officer-admin/LeaveRequest)
+    (:to :isco-0110-commissioned-officer-admin/AuditLedgerEntry)
+    (:foreign-key :isco-0110-commissioned-officer-admin/requestId))
+
+  (action :isco-0110-commissioned-officer-admin/register-training-enrollment
+    (:target :isco-0110-commissioned-officer-admin/TrainingSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a training schedule enrollment record, gated by the active governor policy."))
+
+  (action :isco-0110-commissioned-officer-admin/file-readiness-report
+    (:target :isco-0110-commissioned-officer-admin/ReadinessReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new administrative readiness report with personnel and equipment status data."))
+
+  (action :isco-0110-commissioned-officer-admin/draft-correspondence
+    (:target :isco-0110-commissioned-officer-admin/CorrespondenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new administrative correspondence draft for review and filing."))
+
+  (action :isco-0110-commissioned-officer-admin/submit-leave-request
+    (:target :isco-0110-commissioned-officer-admin/LeaveRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Intakes a new administrative leave or request for governor approval processing."))
+
+  (action :isco-0110-commissioned-officer-admin/record-audit-entry
+    (:target :isco-0110-commissioned-officer-admin/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable tamper-evident entry to the audit ledger for any governed action."))
+
+  (action :isco-0110-commissioned-officer-admin/activate-governor-policy
+    (:target :isco-0110-commissioned-officer-admin/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables or disables enforcement of a governor policy constraint."))
+
+)
