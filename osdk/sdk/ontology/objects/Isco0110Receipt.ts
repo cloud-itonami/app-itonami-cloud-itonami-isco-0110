@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco0110SchemeEntry } from './Isco0110SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorPolicy {
+export namespace Isco0110Receipt {
   export type PropertyKeys =
-    | 'constraintExpression'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcementLevel'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastModified'
-    | 'policyId'
-    | 'policyName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governedLedgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco0110SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConstraintExpression'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly constraintExpression: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'EnforcementLevel'
-     */
-    readonly enforcementLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'ReceiptId'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'RootCid'
      */
-    readonly policyName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace GovernorPolicy {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorPolicy, GovernorPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco0110Receipt, Isco0110Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorPolicy.Props = keyof GovernorPolicy.Props,
-  > = $Osdk.Instance<GovernorPolicy, OPTIONS, K>;
+    K extends keyof Isco0110Receipt.Props = keyof Isco0110Receipt.Props,
+  > = $Osdk.Instance<Isco0110Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorPolicy.Props = keyof GovernorPolicy.Props,
+    K extends keyof Isco0110Receipt.Props = keyof Isco0110Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorPolicy extends $ObjectTypeDefinition {
+export interface Isco0110Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorPolicy';
-  primaryKeyApiName: 'policyId';
+  apiName: 'Isco0110Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorPolicy.ObjectSet;
-    props: GovernorPolicy.Props;
-    linksType: GovernorPolicy.Links;
-    strictProps: GovernorPolicy.StrictProps;
-    requiredProps: 'policyId';
-    apiName: 'GovernorPolicy';
-    description: 'Governance policy definition that constrains and gates administrative actions within the ontology.';
-    displayName: 'Governor Policy';
+    objectSet: Isco0110Receipt.ObjectSet;
+    props: Isco0110Receipt.Props;
+    linksType: Isco0110Receipt.Links;
+    strictProps: Isco0110Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco0110Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-0110.';
+    displayName: 'ISCO-0110 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedLedgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco0110SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConstraintExpression'
+       *   display name: 'CanonicalTargetId'
        */
-      constraintExpression: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnforcementLevel'
-       */
-      enforcementLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'ReceiptId'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'RootCid'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorPolicy';
+    rid: 'ri.Isco0110Receipt';
     status: 'ACTIVE';
-    titleProperty: 'policyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorPolicy = {
+export const Isco0110Receipt = {
   type: 'object',
-  apiName: 'GovernorPolicy',
+  apiName: 'Isco0110Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorPolicy',
+    rid: 'ri.Isco0110Receipt',
   },
-} satisfies GovernorPolicy & { internalDoNotUseMetadata: { rid: string } } as GovernorPolicy;
+} satisfies Isco0110Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco0110Receipt;

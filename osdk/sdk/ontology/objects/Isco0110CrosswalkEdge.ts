@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TrainingSchedule } from './TrainingSchedule.js';
-import type { CorrespondenceRecord } from './CorrespondenceRecord.js';
+import type { Isco0110ConceptNode } from './Isco0110ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReadinessReport {
+export namespace Isco0110CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'equipmentOperational'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSubmitted'
-    | 'overallReadinessScore'
-    | 'personnelAvailable'
-    | 'reportDate'
-    | 'reportId'
-    | 'scheduleId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly readinessReport: $SingleLinkAccessor<TrainingSchedule>;
-    readonly relatedCorrespondence: CorrespondenceRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco0110ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,15 +58,15 @@ export namespace ReadinessReport {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentOperational'
+     *   display name: 'EgressPermitted'
      */
-    readonly equipmentOperational: $PropType['integer'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace ReadinessReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsSubmitted'
+     *   display name: 'MappingRelation'
      */
-    readonly isSubmitted: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OverallReadinessScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly overallReadinessScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PersonnelAvailable'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly personnelAvailable: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly reportDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly reportId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScheduleId'
-     */
-    readonly scheduleId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace ReadinessReport {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReadinessReport, ReadinessReport.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco0110CrosswalkEdge, Isco0110CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReadinessReport.Props = keyof ReadinessReport.Props,
-  > = $Osdk.Instance<ReadinessReport, OPTIONS, K>;
+    K extends keyof Isco0110CrosswalkEdge.Props = keyof Isco0110CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco0110CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReadinessReport.Props = keyof ReadinessReport.Props,
+    K extends keyof Isco0110CrosswalkEdge.Props = keyof Isco0110CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReadinessReport extends $ObjectTypeDefinition {
+export interface Isco0110CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReadinessReport';
-  primaryKeyApiName: 'reportId';
+  apiName: 'Isco0110CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReadinessReport.ObjectSet;
-    props: ReadinessReport.Props;
-    linksType: ReadinessReport.Links;
-    strictProps: ReadinessReport.StrictProps;
-    requiredProps: 'reportId';
-    apiName: 'ReadinessReport';
-    description: 'Administrative readiness status log entry capturing personnel and equipment availability for reporting purposes.';
-    displayName: 'Readiness Report';
+    objectSet: Isco0110CrosswalkEdge.ObjectSet;
+    props: Isco0110CrosswalkEdge.Props;
+    linksType: Isco0110CrosswalkEdge.Links;
+    strictProps: Isco0110CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco0110CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-0110 concepts to external registries.';
+    displayName: 'ISCO-0110 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,30 @@ export interface ReadinessReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      readinessReport: $ObjectMetadata.Link<TrainingSchedule, false>;
-      relatedCorrespondence: $ObjectMetadata.Link<CorrespondenceRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco0110ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reportId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +193,15 @@ export interface ReadinessReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentOperational'
+       *   display name: 'EgressPermitted'
        */
-      equipmentOperational: $PropertyDef<'integer', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +217,33 @@ export interface ReadinessReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSubmitted'
+       *   display name: 'MappingRelation'
        */
-      isSubmitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OverallReadinessScore'
+       *   display name: 'OntologyVerificationState'
        */
-      overallReadinessScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PersonnelAvailable'
+       *   display name: 'RepositoryAnchorId'
        */
-      personnelAvailable: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportDate'
+       *   display name: 'TargetConceptCode'
        */
-      reportDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'TargetSchemeCode'
        */
-      reportId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScheduleId'
-       */
-      scheduleId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface ReadinessReport extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ReadinessReport';
+    rid: 'ri.Isco0110CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'reportId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReadinessReport = {
+export const Isco0110CrosswalkEdge = {
   type: 'object',
-  apiName: 'ReadinessReport',
+  apiName: 'Isco0110CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reportId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReadinessReport',
+    rid: 'ri.Isco0110CrosswalkEdge',
   },
-} satisfies ReadinessReport & { internalDoNotUseMetadata: { rid: string } } as ReadinessReport;
+} satisfies Isco0110CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco0110CrosswalkEdge;
