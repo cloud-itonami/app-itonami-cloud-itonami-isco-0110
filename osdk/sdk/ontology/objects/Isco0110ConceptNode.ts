@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
-import type { LeaveRequest } from './LeaveRequest.js';
+import type { Isco0110SchemeEntry } from './Isco0110SchemeEntry.js';
+import type { Isco0110CrosswalkEdge } from './Isco0110CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AuditLedgerEntry {
+export namespace Isco0110ConceptNode {
   export type PropertyKeys =
-    | 'actionTimestamp'
-    | 'actionType'
-    | 'actorIdentity'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorDecision'
-    | 'isTamperEvident'
-    | 'ledgerEntryId'
-    | 'policyId'
-    | 'requestId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicy: $SingleLinkAccessor<GovernorPolicy>;
-    readonly triggeringRequest: $SingleLinkAccessor<LeaveRequest>;
+    readonly crosswalkEdges: Isco0110CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco0110SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionTimestamp'
+     *   display name: 'CanonicalLabel'
      */
-    readonly actionTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorIdentity'
+     *   display name: 'ClassificationCode'
      */
-    readonly actorIdentity: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -84,33 +91,33 @@ export namespace AuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorDecision'
+     *   display name: 'HierarchyDepth'
      */
-    readonly governorDecision: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsTamperEvident'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isTamperEvident: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly ledgerEntryId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly requestId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace AuditLedgerEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AuditLedgerEntry, AuditLedgerEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco0110ConceptNode, Isco0110ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
-  > = $Osdk.Instance<AuditLedgerEntry, OPTIONS, K>;
+    K extends keyof Isco0110ConceptNode.Props = keyof Isco0110ConceptNode.Props,
+  > = $Osdk.Instance<Isco0110ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
+    K extends keyof Isco0110ConceptNode.Props = keyof Isco0110ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AuditLedgerEntry extends $ObjectTypeDefinition {
+export interface Isco0110ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AuditLedgerEntry';
-  primaryKeyApiName: 'ledgerEntryId';
+  apiName: 'Isco0110ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AuditLedgerEntry.ObjectSet;
-    props: AuditLedgerEntry.Props;
-    linksType: AuditLedgerEntry.Links;
-    strictProps: AuditLedgerEntry.StrictProps;
-    requiredProps: 'ledgerEntryId';
-    apiName: 'AuditLedgerEntry';
-    description: 'Immutable audit record capturing every governed action for transparency and accountability.';
-    displayName: 'Audit Ledger Entry';
+    objectSet: Isco0110ConceptNode.ObjectSet;
+    props: Isco0110ConceptNode.Props;
+    linksType: Isco0110ConceptNode.Links;
+    strictProps: Isco0110ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco0110ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-0110 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +169,43 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicy: $ObjectMetadata.Link<GovernorPolicy, false>;
-      triggeringRequest: $ObjectMetadata.Link<LeaveRequest, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco0110CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco0110SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ledgerEntryId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionTimestamp'
+       *   display name: 'CanonicalLabel'
        */
-      actionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'CanonicalTargetId'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorIdentity'
+       *   display name: 'ClassificationCode'
        */
-      actorIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +233,33 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorDecision'
+       *   display name: 'HierarchyDepth'
        */
-      governorDecision: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsTamperEvident'
+       *   display name: 'OntologyVerificationState'
        */
-      isTamperEvident: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'ParentConceptCode'
        */
-      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'SchemeEntryId'
        */
-      requestId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AuditLedgerEntry';
+    rid: 'ri.Isco0110ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'ledgerEntryId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AuditLedgerEntry = {
+export const Isco0110ConceptNode = {
   type: 'object',
-  apiName: 'AuditLedgerEntry',
+  apiName: 'Isco0110ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ledgerEntryId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AuditLedgerEntry',
+    rid: 'ri.Isco0110ConceptNode',
   },
-} satisfies AuditLedgerEntry & { internalDoNotUseMetadata: { rid: string } } as AuditLedgerEntry;
+} satisfies Isco0110ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco0110ConceptNode;
